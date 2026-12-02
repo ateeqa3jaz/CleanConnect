@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="cleanconnect/cleanconnect.vcxproj" Id="fbf33981-7251-4d68-8b2d-82f9bba18a83" />
+</Solution>
