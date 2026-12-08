@@ -142,6 +142,9 @@
     <ClCompile Include="cleanconnect.cpp" />
     <ClCompile Include="cleaner_module.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="clean module.h" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
