@@ -18,5 +18,8 @@
     <ClCompile Include="cleanconnect.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="cleaner_module.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>
