@@ -3,30 +3,30 @@
 #include <string>
 using namespace std;
 
-// This is Structure for garbage reports
-struct GarbageReport {
-    int reportID;
-    string location;
-    string wasteType;
-    int severity;
-    string status;
-    int assignedCleanerID;
-};
-
-// This is Structure for cleaners
-struct Cleaner {
-    int cleanerID;
-    string name;
-    string location;
-    bool isAvailable;
-};
-
 // Arrays to store information
 GarbageReport reports[100];
 Cleaner cleaners[50];
 
 int reportCount = 0;
 int cleanerCount = 0;
+void saveReports() {
+ofstream file ("reports.txt");
+if (!file) {
+cout<<"Error saving reports!\n";
+return;
+}
+for(int i = 0 ; i<reportCount;i++){
+  file<< reports[i].reportID<<'\n;
+  file<< reports[i].location<<'\n;
+  file<< reports[i].wasteType<<'\n;
+  file<< reports[i].severity<<'\n;
+  file<< reports[i].status<<'\n;
+  file<< reports[i].assignedCleanerID<<'\n;
+}
+file.close();
+cout<<"Reports saved successfully!\n";
+}
+
 
 // Function to report garbage
 void reportGarbage() {
@@ -74,8 +74,39 @@ void reportGarbage() {
     ptr->status = "Pending";
 
     reportCount++;
+    saveReports():
+cout << "\nGarbage report submitted successfully!\n";
+    void loadReports() {
+    ifstream file("reports.txt");
 
-    cout << "\nGarbage report submitted successfully!\n";
+    if (!file) {
+        cout << "No previous reports found.\n";
+        return;
+    }
+
+    while (reportCount < 100 &&
+           file >> reports[reportCount].reportID) {
+
+        file.ignore(10000, '\n');
+
+        getline(file, reports[reportCount].location);
+        getline(file, reports[reportCount].wasteType);
+
+        file >> reports[reportCount].severity;
+        file.ignore(10000, '\n');
+
+        getline(file, reports[reportCount].status);
+
+        file >> reports[reportCount].assignedCleanerID;
+        file.ignore(10000, '\n');
+
+        reportCount++;
+    }
+
+    file.close();
+
+    cout << "Reports loaded successfully!\n";
+}
     cout << "Report ID: " << ptr->reportID << endl;
 }
 
