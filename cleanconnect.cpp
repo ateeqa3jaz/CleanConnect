@@ -133,6 +133,7 @@ void displayReports() {
 
 // Main menu
 int main() {
+  loadReports();
 
     int choice;
 
