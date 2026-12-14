@@ -28,3 +28,5 @@ extern int cleanerCount;
 
 void adminMenu();
 void displayReports();
+void saveReports();
+void loadReports();
